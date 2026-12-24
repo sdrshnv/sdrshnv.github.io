@@ -139,3 +139,103 @@ hr {
     margin: 2.5rem 0;
   }
 }
+
+/* Blog */
+
+.post-list {
+  list-style: none;
+}
+
+.post-list li {
+  margin-bottom: 1.5rem;
+}
+
+.post-list a {
+  display: block;
+  color: var(--primary-color);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.post-list a:hover {
+  text-decoration: underline;
+}
+
+.post-date {
+  color: #666;
+  font-size: 1rem;
+}
+
+.post-title {
+  margin-bottom: 0.5rem;
+  font-size: 2.4rem;
+  line-height: 1.25;
+}
+
+.post-body {
+  margin: 2rem 0 3rem;
+  color: var(--secondary-color);
+  font-size: 1.2rem;
+  overflow-wrap: break-word;
+}
+
+.post-body h2 {
+  font-size: 1.8rem;
+}
+
+.post-body h3 {
+  font-size: 1.4rem;
+}
+
+.post-body a,
+.post-back a {
+  color: inherit;
+}
+
+.post-body ul,
+.post-body ol {
+  margin-bottom: 1rem;
+  padding-left: 1.75rem;
+}
+
+.post-body blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--border-color);
+}
+
+.post-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.post-body code {
+  font-size: 0.85em;
+}
+
+.post-body pre {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  overflow-x: auto;
+  background: #f6f6f6;
+  border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+  .post-title {
+    font-size: 2rem;
+  }
+
+  .post-body {
+    font-size: 1.1rem;
+  }
+
+  .post-body h2 {
+    font-size: 1.5rem;
+  }
+
+  .post-body h3 {
+    font-size: 1.25rem;
+  }
+}
