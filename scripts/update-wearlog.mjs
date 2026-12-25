@@ -21,7 +21,13 @@ const items = {}
 for (const id of ids) {
   const s = stats[id]
   if (!s) { console.warn(`No stats for wearlog_id ${id}`); continue }
-  items[id] = { comfort_range: s.comfort_range ?? null, wear_count: s.wear_count ?? 0 }
+  items[id] = {
+    comfort_range: s.comfort_range ?? null,
+    wear_count: s.wear_count ?? 0,
+    by_bucket: s.by_bucket ?? [],
+    by_activity: s.by_activity ?? [],
+    wind: s.wind ?? null,
+  }
 }
 
 await mkdir('_data', { recursive: true })

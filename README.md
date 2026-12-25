@@ -47,5 +47,23 @@ Refresh the numbers with:
 node scripts/update-wearlog.mjs
 ```
 
-then commit `_data/wearlog.json`. Only items referenced by a review, and only
-their comfort range and wear count, are written.
+then commit `_data/wearlog.json`. Only items referenced by a review are written,
+and only their comfort range, wear count, and average feel by temperature,
+activity and wind.
+
+To chart those averages inside a review, put this on its own line in the body:
+
+```liquid
+{% include wearlog-chart.html %}
+```
+
+Temperature is drawn as a knitted swatch, one stitch per wear, when the data has
+rating counts (`by_bucket[].ratings`). Without them, or without JavaScript, the
+chart shows average rows for temperature instead.
+
+The chart and banner fetch current numbers from WearLog when the page loads and
+then show a green "Live" dot. The committed snapshot is the fallback, shown with
+its date, if that request fails.
+
+Reviews marked `published: false` can be previewed with
+`bundle exec jekyll serve --unpublished`.

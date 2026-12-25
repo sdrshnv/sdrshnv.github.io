@@ -1,0 +1,11 @@
+{%- comment -%} One row of wearlog-chart. Params: label, value (-3…3), n (optional). The axis runs -2…2. {%- endcomment -%}
+{%- assign v = include.value | at_least: -2 | at_most: 2 -%}
+{%- assign pos = v | plus: 2.0 | times: 25 -%}
+{%- assign stem = v | abs | times: 25.0 -%}
+{%- assign start = pos | at_most: 50 -%}
+{%- capture shown -%}{% if include.value > 0 %}+{% endif %}{{ include.value | round: 1 | replace: '-', '−' }}{%- endcapture -%}
+<tr>
+<th scope="row">{{ include.label }}</th>
+<td class="feel"><span class="track"><span class="stem" style="left:{{ start }}%;width:{{ stem }}%"></span><span class="dot" style="left:{{ pos }}%"></span><span class="value{% if include.value > 0 %} warm{% endif %}" style="left:{{ pos }}%">{{ shown }}</span></span></td>
+<td class="wears">{{ include.n | default: '' }}</td>
+</tr>

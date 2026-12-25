@@ -1,19 +1,119 @@
 {
-  "generated_at": "2026-11-24T05:08:01.493Z",
+  "generated_at": "2026-12-25T01:54:53.905Z",
   "items": {
     "0eea3db7-2ccc-4270-aeae-df617bf8b6f8": {
       "comfort_range": {
         "min": -5,
         "max": 15
       },
-      "wear_count": 30
+      "wear_count": 34,
+      "by_bucket": [
+        {
+          "from": -5,
+          "to": 0,
+          "n": 5,
+          "avg_thermal": -1,
+          "ratings": {
+            "0": 1,
+            "-1": 3,
+            "-2": 1
+          }
+        },
+        {
+          "from": 0,
+          "to": 5,
+          "n": 3,
+          "avg_thermal": -1.33,
+          "ratings": {
+            "-2": 1,
+            "-1": 2
+          }
+        },
+        {
+          "from": 5,
+          "to": 10,
+          "n": 15,
+          "avg_thermal": -0.6,
+          "ratings": {
+            "0": 5,
+            "1": 1,
+            "-1": 8,
+            "-2": 1
+          }
+        },
+        {
+          "from": 10,
+          "to": 15,
+          "n": 9,
+          "avg_thermal": 0.22,
+          "ratings": {
+            "0": 8,
+            "2": 1
+          }
+        }
+      ],
+      "by_activity": [
+        {
+          "activity": 0,
+          "n": 5,
+          "avg_thermal": -1.4
+        },
+        {
+          "activity": 1,
+          "n": 22,
+          "avg_thermal": -0.32
+        },
+        {
+          "activity": 2,
+          "n": 7,
+          "avg_thermal": -0.43
+        }
+      ],
+      "wind": {
+        "threshold_kph": 15,
+        "low_avg": -0.42,
+        "high_avg": -0.75
+      }
     },
     "27eff7ad-f288-4752-be09-fc7e3075d5e9": {
       "comfort_range": {
-        "min": 10,
+        "min": 0,
         "max": 15
       },
-      "wear_count": 7
+      "wear_count": 9,
+      "by_bucket": [
+        {
+          "from": 0,
+          "to": 5,
+          "n": 3,
+          "avg_thermal": -0.67,
+          "ratings": {
+            "0": 2,
+            "-2": 1
+          }
+        },
+        {
+          "from": 10,
+          "to": 15,
+          "n": 4,
+          "avg_thermal": 0,
+          "ratings": {
+            "0": 4
+          }
+        }
+      ],
+      "by_activity": [
+        {
+          "activity": 1,
+          "n": 9,
+          "avg_thermal": -0.33
+        }
+      ],
+      "wind": {
+        "threshold_kph": 15,
+        "low_avg": null,
+        "high_avg": -0.43
+      }
     }
   }
 }
