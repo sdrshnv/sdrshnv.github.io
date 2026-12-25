@@ -13,7 +13,6 @@ description: Clothing I've worn and reviewed.
 {% for review in reviews %}
   <li>
     <a href="{{ review.url | relative_url }}">{{ review.title }}</a>
-    <span class="meta">{{ review.brand }}</span>
   </li>
 {% endfor %}
 </ol>

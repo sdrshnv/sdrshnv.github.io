@@ -54,7 +54,7 @@ Then open <http://localhost:4000>.
 
 ## Adding a clothing review
 
-Create `_reviews/<slug>.md` with `title`, `brand` and `date` front matter and
+Create `_reviews/<slug>.md` with `title` and `date` front matter and
 write the review in Markdown. It appears automatically on `/clothing/`.
 
 ## Wearlog data on review pages

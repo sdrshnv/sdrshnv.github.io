@@ -111,11 +111,14 @@ main {
   margin-bottom: 1.2rem;
 }
 
-/* wearlog banner */
+/* wearlog banner: sits directly under the masthead, sharing its rule */
+main:has(.wearlog-banner) {
+  margin-top: 0;
+}
+
 .wearlog-banner {
   margin-bottom: 3rem;
   padding: 1.5rem 0;
-  border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--rule);
 }
 
