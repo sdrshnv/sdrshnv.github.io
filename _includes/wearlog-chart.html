@@ -1,0 +1,55 @@
+{%- assign w = site.data.wearlog.items[page.wearlog_id] -%}
+{%- if w.by_bucket.size > 0 -%}
+{%- assign activities = 'Standing still,Walking,Walking briskly,Running' | split: ',' -%}
+<figure class="wearlog-chart" data-wearlog-id="{{ page.wearlog_id }}" data-wearlog-url="https://wearlog.pages.dev/api/public/export.json">
+<div class="chart-head">
+<p class="meta">From the wearlog</p>
+<p class="wearlog-status">As of {{ site.data.wearlog.generated_at | date: "%B %-d, %Y" }}</p>
+</div>
+<p class="chart-title">How warm it felt, over <span class="wear-count">{{ w.wear_count }}</span> wears</p>
+<div class="knit" hidden>
+<svg class="knit-fabric" role="img"></svg>
+<ol class="knit-axis"></ol>
+<ul class="knit-legend"></ul>
+<p class="knit-note">Each colored stitch is one wear, placed by the feels-like temperature.</p>
+</div>
+<table>
+<thead>
+<tr>
+<td></td>
+<th scope="col" class="feel"><span class="visually-hidden">Average feel, from −2 cold to +2 hot, where 0 is just right</span><span class="scale" aria-hidden="true"><span>Cold</span><span>Just right</span><span>Hot</span></span></th>
+<th scope="col" class="wears">Wears</th>
+</tr>
+</thead>
+<tbody data-group="temperature">
+<tr class="group"><th scope="rowgroup">Feels-like temperature</th><td class="feel"><span class="track"></span></td><td></td></tr>
+{% for b in w.by_bucket -%}
+{%- assign lo = b.from | times: 9 | divided_by: 5.0 | plus: 32 | round -%}
+{%- assign hi = b.to | times: 9 | divided_by: 5.0 | plus: 32 | round -%}
+{%- capture label -%}{{ lo | replace: '-', '−' }}–{{ hi | replace: '-', '−' }} °F{%- endcapture -%}
+{% include wearlog-row.html label=label value=b.avg_thermal n=b.n %}
+{%- endfor %}
+</tbody>
+<tbody data-group="activity"{% if w.by_activity.size == 0 %} hidden{% endif %}>
+<tr class="group"><th scope="rowgroup">Activity</th><td class="feel"><span class="track"></span></td><td></td></tr>
+{% for a in w.by_activity -%}
+{%- assign label = activities[a.activity] %}
+{% include wearlog-row.html label=label value=a.avg_thermal n=a.n %}
+{%- endfor %}
+</tbody>
+{%- assign mph = w.wind.threshold_kph | divided_by: 1.609344 | round -%}
+{%- capture calm -%}Under {{ mph }} mph{%- endcapture -%}
+{%- capture windy -%}{{ mph }} mph and up{%- endcapture %}
+<tbody data-group="wind"{% unless w.wind.low_avg and w.wind.high_avg %} hidden{% endunless %}>
+<tr class="group"><th scope="rowgroup">Wind</th><td class="feel"><span class="track"></span></td><td></td></tr>
+{% if w.wind.low_avg and w.wind.high_avg -%}
+{% include wearlog-row.html label=calm value=w.wind.low_avg %}
+{% include wearlog-row.html label=windy value=w.wind.high_avg %}
+{%- endif %}
+</tbody>
+</table>
+<figcaption>Each dot is an average. I rate the whole outfit, not the garment alone. The shaded band is what I count as comfortable. Groups with fewer than three wears are left out.</figcaption>
+</figure>
+<script type="application/json" id="wearlog-snapshot">{{ w | jsonify }}</script>
+<script src="{{ '/assets/js/wearlog.js' | relative_url }}" defer></script>
+{%- endif -%}

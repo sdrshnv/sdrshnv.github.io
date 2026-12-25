@@ -7,6 +7,12 @@ markdown: kramdown
 
 exclude:
   - README.md
+  - scripts
+
+collections:
+  reviews:
+    output: true
+    permalink: /clothing/:name/
 
 defaults:
   - scope:
@@ -15,3 +21,8 @@ defaults:
     values:
       layout: post
       permalink: /blog/:title/
+  - scope:
+      path: ""
+      type: reviews
+    values:
+      layout: review
