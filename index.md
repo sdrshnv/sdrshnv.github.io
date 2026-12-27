@@ -1,9 +1,9 @@
 ---
-layout: default
+layout: home
 title: Sudarshan Vankudre
 ---
 
-## About Me
+## About me
 
 I like to make things that are delightful or useful. I also review [clothing]({{ '/clothing/' | relative_url }}).
 
@@ -15,7 +15,7 @@ I write on my [blog]({{ '/blog/' | relative_url }}).
 
 ### Pokézero
 
-A superhuman Pokémon showdown agent. WIP. 
+A superhuman Pokémon showdown agent. WIP.
 
 ### [Guess the Elo](https://gte-web.vercel.app)
 
